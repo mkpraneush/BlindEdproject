@@ -1,0 +1,150 @@
+/* White background + Pale Purple boxes theme */
+:root {
+  --box-bg: #f3e8ff; /* pale purple (lavender) */
+  --border-light: rgba(0, 0, 0, 0.25);
+  --border-medium: rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  font-family: Inter, system-ui, Arial, sans-serif;
+
+  /* 🎨 Colorful 3D gradient background */
+  background: radial-gradient(circle at 20% 20%, #ffe3e3, transparent 60%),
+    radial-gradient(circle at 80% 30%, #abbcf8, transparent 55%),
+    radial-gradient(circle at 40% 80%, #eb7eca, transparent 60%),
+    linear-gradient(135deg, #aa80f3, #7db3dc);
+}
+
+/* High visibility focus rings */
+*:focus {
+  outline: 3px solid black;
+  outline-offset: 4px;
+}
+
+/* Root container */
+.app-root {
+  min-height: 100vh;
+
+  /* soft white overlay to balance 3D bg */
+  background: rgba(255, 255, 255, 0.4);
+
+  color: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.app-header h1 {
+  font-size: 28px;
+  margin: 0 0 6px;
+  color: #000;
+}
+
+.lead {
+  color: #333;
+  margin: 0 0 12px;
+}
+
+/* Layout */
+.app-main {
+  width: 100%;
+  max-width: 900px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+/* Panels (pale purple boxes) */
+.panel {
+  background: var(--box-bg);
+  padding: 16px;
+  border-radius: 12px;
+  border: 2px solid var(--border-light);
+}
+
+/* Status text */
+.status {
+  font-size: 20px;
+  margin: 6px 0;
+  color: #111;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 6px;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Big buttons */
+.big {
+  flex: 1;
+  padding: 20px;
+  font-size: 19px;
+  border-radius: 12px;
+  background: var(--box-bg);
+  color: black;
+  border: 2px solid var(--border-medium);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.big:active {
+  transform: translateY(2px);
+}
+
+/* Subject buttons */
+.subject-list {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.subject {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--box-bg);
+  color: black;
+  border: 2px solid var(--border-light);
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+/* Screen reader output box */
+.screen-reader {
+  margin-top: 12px;
+  padding: 12px;
+  background: var(--box-bg);
+  border-radius: 10px;
+  font-size: 18px;
+  color: black;
+  border: 1px solid var(--border-light);
+}
+
+.app-footer {
+  margin-top: 18px;
+  opacity: 0.8;
+  color: #444;
+}
